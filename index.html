@@ -3,89 +3,259 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>كل سنة وأنت طيب!</title>
+    <title>مفاجأة سرية 🤫</title>
     <style>
         body {
             margin: 0;
             padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a2e;
+            color: #ffffff;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* --- تصميم شاشة تسجيل الدخول --- */
+        #login-screen {
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             height: 100vh;
-            background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            text-align: center;
+            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
         }
-        .card {
-            background-color: rgba(255, 255, 255, 0.9);
+        .login-box {
+            background: rgba(255, 255, 255, 0.05);
             padding: 40px;
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            max-width: 400px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 80%;
+            max-width: 350px;
+        }
+        .login-box h2 {
+            color: #e94560;
+            margin-bottom: 20px;
+        }
+        .login-box input {
             width: 90%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1.1em;
+            text-align: center;
+            outline: none;
         }
-        h1 {
-            color: #ff6b6b;
-            font-size: 2.5em;
-            margin-bottom: 10px;
-        }
-        p {
-            color: #555;
-            font-size: 1.2em;
-            line-height: 1.6;
-        }
-        .btn {
-            background-color: #ff6b6b;
+        .login-box button {
+            background-color: #e94560;
             color: white;
             border: none;
             padding: 15px 30px;
             font-size: 1.1em;
-            border-radius: 50px;
+            border-radius: 10px;
             cursor: pointer;
-            margin-top: 20px;
-            transition: transform 0.2s;
+            width: 100%;
+            transition: background 0.3s;
         }
-        .btn:hover {
-            transform: scale(1.05);
+        .login-box button:hover {
             background-color: #ff5252;
         }
-        /* مكان مخصص لو حبيت تحط فيديو أو صورة */
-        .media-container {
-            margin-top: 20px;
+        #error-msg {
+            color: #ff5252;
+            margin-top: 15px;
+            font-size: 0.9em;
+            display: none;
+        }
+
+        /* --- تصميم محتوى الموقع (مخفي في البداية) --- */
+        #main-content {
+            display: none;
+        }
+        header {
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #e94560 0%, #0f3460 100%);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.8em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .time-box {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 15px;
             border-radius: 10px;
+            min-width: 70px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .time-box span {
+            display: block;
+            font-size: 2em;
+            font-weight: bold;
+            color: #e94560;
+        }
+        .time-box p {
+            margin: 5px 0 0;
+            font-size: 0.9em;
+        }
+        .music-section {
+            margin: 20px auto;
+            padding: 15px;
+            background-color: rgba(255,255,255,0.05);
+            border-radius: 50px;
+            display: inline-block;
+        }
+        audio {
+            outline: none;
+            height: 40px;
+        }
+        .section-title {
+            font-size: 2em;
+            margin: 40px 0 20px;
+            color: #e94560;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            padding: 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+        .gallery-item {
+            background-color: #16213e;
+            height: 200px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed rgba(255,255,255,0.2);
             overflow: hidden;
+        }
+        .messages-wall {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px;
+            max-width: 600px;
+            margin: auto;
+            margin-bottom: 50px;
+        }
+        .message-card {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border-right: 5px solid #e94560;
+            text-align: right;
+        }
+        .message-card h3 {
+            margin: 0 0 10px;
+            color: #e94560;
+        }
+        .message-card p {
+            margin: 0;
+            line-height: 1.5;
         }
     </style>
 </head>
 <body>
 
-    <div class="card">
-        <h1>🎉 كل سنة وأنت طيب! 🎉</h1>
-        <p>أتمنى لك سنة جديدة مليانة سعادة ونجاح وتحقيق لكل أحلامك. يومك مميز جداً!</p>
-        
-        <div class="media-container"></div>
-
-        <button class="btn" onclick="fireConfetti()">احتفل الآن!</button>
+    <div id="login-screen">
+        <div class="login-box">
+            <h2>أدخل كلمة السر 🤫</h2>
+            <p style="font-size: 0.9em; color: #aaa; margin-bottom: 20px;">عشان تفتح المفاجأة، لازم تكتب الكلمة السرية صح!</p>
+            <input type="password" id="password-input" placeholder="كلمة السر...">
+            <button onclick="checkPassword()">دخول</button>
+            <p id="error-msg">الكلمة غلط، حاول تاني!</p>
+        </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <div id="main-content">
+        <header>
+            <h1>🎉 كل سنة وأنت طيب 🎉</h1>
+            
+            <div class="countdown" id="countdown">
+                <div class="time-box"><span id="days">00</span><p>يوم</p></div>
+                <div class="time-box"><span id="hours">00</span><p>ساعة</p></div>
+                <div class="time-box"><span id="minutes">00</span><p>دقيقة</p></div>
+                <div class="time-box"><span id="seconds">00</span><p>ثانية</p></div>
+            </div>
+
+            <div class="music-section">
+                <p style="margin-top:0; font-size:0.9em;">شغل المزيكا 🎶</p>
+                <audio controls loop>
+                    <source src="ضع_رابط_الأغنية_هنا.mp3" type="audio/mpeg">
+                    متصفحك لا يدعم مشغل الصوت.
+                </audio>
+            </div>
+        </header>
+
+        <h2 class="section-title">📸 لحظات متتنسيش</h2>
+        <div class="gallery">
+            <div class="gallery-item">مكان لصورة</div>
+            <div class="gallery-item">مكان لفيديو</div>
+            <div class="gallery-item">مكان لصورة تالتة</div>
+        </div>
+
+        <h2 class="section-title">💌 رسايل الحبايب</h2>
+        <div class="messages-wall">
+            <div class="message-card">
+                <h3>من: [اسم الشخص]</h3>
+                <p>كل سنة وأنت طيب وبخير دايماً، يارب السنة دي تكون أحلى سنة عليك.</p>
+            </div>
+        </div>
+    </div>
+
     <script>
-        function fireConfetti() {
-            var duration = 3 * 1000;
-            var animationEnd = Date.now() + duration;
-            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
-
-            var interval = setInterval(function() {
-                var timeLeft = animationEnd - Date.now();
-
-                if (timeLeft <= 0) {
-                    return clearInterval(interval);
-                }
-
-                var particleCount = 50 * (timeLeft / duration);
-                confetti(Object.assign({}, defaults, { particleCount, origin: { x: Math.random(), y: Math.random() - 0.2 } }));
-            }, 250);
+        // 1. كود التحقق من كلمة السر
+        function checkPassword() {
+            const pass = document.getElementById('password-input').value;
+            
+            // 🔴 غير "1234" للباسورد اللي إنت عايزه (خليك فاكر إنه حساس لحالة الحروف لو إنجليزي)
+            if (pass === "1234") { 
+                // لو صح، اخفي شاشة الدخول واظهر الموقع
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+            } else {
+                // لو غلط، اظهر رسالة الخطأ
+                document.getElementById('error-msg').style.display = 'block';
+            }
         }
+
+        // 2. كود العداد التنازلي
+        // 🔴 عدل التاريخ هنا (السنة، الشهر، اليوم، الساعة، الدقيقة)
+        const countDownDate = new Date(2026, 2, 15, 0, 0, 0).getTime();
+
+        const x = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("countdown").innerHTML = "<h2>وقت الاحتفال جه! 🎈</h2>";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = days < 10 ? '0' + days : days;
+            document.getElementById("hours").innerHTML = hours < 10 ? '0' + hours : hours;
+            document.getElementById("minutes").innerHTML = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById("seconds").innerHTML = seconds < 10 ? '0' + seconds : seconds;
+        }, 1000);
     </script>
+
 </body>
 </html>
